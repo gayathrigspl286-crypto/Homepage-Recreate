@@ -1,0 +1,789 @@
+/* ---------- GLOBAL RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ---------- SLIDER ---------- */
+.firstpart {
+  position: relative;
+}
+.firstpart img {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  filter: blur(4px);
+}
+.firstpart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+.slide-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  z-index: 2;
+  text-align: center;
+}
+.slide-content h5 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+.slide-content p {
+  font-size: 1.3rem;
+}
+.slick-next:before{
+  display: none !important;
+}
+.slick-prev:before{
+  display: none !important;
+}
+.custom-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  background: transparent;   /* no background */
+  border: none;              
+  color: #ccc;               /* light gray before hover */
+  font-size: 30px;           
+  cursor: pointer;
+  transform: translateY(-50%);
+  padding: 0;
+  transition: color 0.3s ease; /* smooth color change */
+}
+
+/* Hover effect */
+.custom-arrow:hover {
+  color: #fff;   /* brighter white on hover */
+}
+
+/* Active/Click effect */
+.custom-arrow:active {
+  color: #333;   /* dark color when clicked */
+}
+
+
+.slick-prev {
+  left: 30px;  /* adjust position closer if needed */
+}
+
+.slick-next {
+  right: 30px;
+}
+
+/* Move dots a bit */
+.slick-dots {
+  bottom: 15px;
+  display: flex !important;
+  justify-content: center;
+  gap: 8px; /* spacing between lines */
+}
+
+/* Remove the default dot character */
+.slick-dots li button:before {
+  content: "" !important; 
+  width: 20px;     /* line width */
+  height: 4px;     /* line thickness */
+  background: white;
+  display: block;
+  border-radius: 2px; /* slight round edges */
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+/* Active line */
+.slick-dots li.slick-active button:before {
+  background: #30bbe6; /* active highlight */
+  opacity: 1;
+  width: 30px; /* make active line longer */
+}
+
+/* ---------- ABOUT SECTION ---------- */
+.about-section {
+  margin: 60px auto;
+  width: 90% !important;
+  /* don't force .about-section to be flex if using .row (Bootstrap) */
+  /* If you prefer using your own flex, you may keep `display:flex` — we handle both below */
+}
+
+.about-section .row {
+  display: flex;      /* Bootstrap already does this, repeat for certainty */
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.about-section .left,
+.about-section .right {
+  padding: 20px;
+  flex: 1 1 50%;
+  max-width: 50%;
+  box-sizing: border-box;
+}
+
+.about-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.about-text h2 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.about-text p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.custom-btn {
+  background: #186fc5;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.custom-btn:hover {
+  background: #3399ff;
+  transform: scale(1.05);
+}
+
+/* ---------- SERVICES ---------- */
+.services-container {
+  text-align: center;
+  margin: 60px auto;
+  width: 90%;
+}
+.services-container h2 {
+  font-size: 30px;
+  color: #134577;
+  margin-bottom: 20px;
+}
+.services-container .row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.service-card {
+  flex: 0 0 30%;
+  max-width: 30%;
+}
+.circle-wrapper {
+  position: relative;
+  width: 350px;
+  height: 250px;
+  margin: auto;
+}
+.circle-img {
+  width: 100%;
+}
+.circle-content {
+  position: absolute;
+  top: 55%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.circle-content h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.circle-content ul {
+  list-style: none;
+}
+.circle-content ul li {
+  margin: 5px 0;
+  cursor: pointer;
+}
+.circle-content ul li:hover {
+  color: #007bff;
+}
+
+/* ---------- CHOOSE US ---------- */
+.choose_part h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #1868b9;
+  margin: 60px 0 20px;
+}
+.choose_part img {
+  display: block;
+  max-width: 80%;
+  margin: auto;
+}
+
+.features-split-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.features-split {
+  display: flex;
+  position: relative;
+  max-width: 1000px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  /* gap: 20px; */
+  width: 100%; /* Same width for both columns */
+}
+
+.column.left {
+  align-items: flex-end;
+}
+
+.column.right {
+  align-items: flex-start;
+  margin-top: 45px;
+  margin-left: -15px;
+}
+
+/* Row */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* keeps things balanced */
+  /* gap: 20px;  */
+}
+
+
+.rounded-box {
+  position: relative; /* needed for absolute child positioning */
+  left:50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  /* gap: 10px; */
+  /* width: 100%; */
+  width: calc(100% - 50px); /* subtract offset */
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #fff;
+  white-space: nowrap;
+  overflow: visible; /* changed from hidden so hexagon isn't clipped */
+  text-overflow: ellipsis;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1; /* ensure content is above hexagon */
+}
+.rounded-box-1 {
+  position: relative; /* needed for absolute child positioning */
+  right:50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  /* gap: 10px; */
+  width: 230px;
+  /* width: calc(100% - 50px); subtract offset */
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #fff;
+  white-space: nowrap;
+  overflow: visible; /* changed from hidden so hexagon isn't clipped */
+  text-overflow: ellipsis;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1; /* ensure content is above hexagon */
+}
+
+
+/* Odd cards → blue shadow */
+.row:nth-child(odd) .rounded-box {
+  color:  #4072a0 !important;
+}
+
+/* Even cards → pink/red shadow */
+.row:nth-child(even) .rounded-box {
+  color:  #fb6f74 !important;
+}
+
+.column.left .rounded-box {
+  box-shadow: -30px 0 30px -10px   !important;
+}
+
+/* Right column → right side shadow only */
+.column.right .rounded-box {
+  box-shadow: 30px 0 30px -10px   !important;
+}
+
+
+/* Hover lift effect */
+.rounded-box:hover {
+  transform: translateY(-3px);
+}
+
+
+/* Odd cards → blue shadow */
+.row:nth-child(odd) .rounded-box-1 {
+  color:  #4072a0 !important;
+}
+
+/* Even cards → pink/red shadow */
+.row:nth-child(even) .rounded-box-1 {
+  color:  #fb6f74 !important;
+}
+
+.column.left .rounded-box-1 {
+  box-shadow: -30px 0 30px -10px   !important;
+}
+
+/* Right column → right side shadow only */
+.column.right .rounded-box-1 {
+  box-shadow: 30px 0 30px -10px   !important;
+}
+
+
+/* Hover lift effect */
+.rounded-box-1:hover {
+  transform: translateY(-3px);
+}
+
+
+/* Icon styling */
+.icon {
+  font-size: 20px;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.title {
+  color: #333;
+  font-weight: bold;
+  flex: 1; /* Text takes remaining space */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature-item {
+  display: flex;
+  justify-content: space-between; /* pushes left content and svg apart */
+  align-items: center;
+}
+
+.feature-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.feature-right {
+  display: flex;
+  align-items: center;
+}
+.row {
+  display: flex;
+  justify-content: space-between; /* pushes box and svg apart */
+  align-items: center;
+  width: 100%;
+}
+
+.svg-right {
+  display: flex;
+  align-items: center;
+  transform: rotate(332deg);
+}
+
+.svg-left {
+  display: flex;
+  align-items: center;
+  transform: rotate(332deg);
+}
+ 
+
+.fixed-bg {
+  position: relative;
+  background: url("../images/image/digitalMarketing.webp");
+  background-size: cover;
+  /* background-attachment: fixed; ✅ parallax effect */
+  color: #fff;
+  z-index: 0; /* put background behind content */
+  /* overflow: hidden; */
+}
+
+/* Dark overlay */
+.fixed-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: rgba(24, 29, 32, 0.65); ✅ adjust darkness */
+  z-index: 0; /* stays behind text */
+}
+
+/* Make sure content sits above overlay */
+.fixed-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Overlay */
+.cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: rgba(24, 29, 32, 0.85); dark overlay */
+  z-index: 1; /* sits above bg, but below content */
+}
+/* Flex container */
+.cta-container {
+
+  display: flex;
+  justify-content: space-between; /* text left, button right on desktop */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Left side */
+.cta-left {
+  flex: 1;
+}
+.cta-heading {
+  width: 50%;
+  font-weight: 600;
+  font-size: 28px;
+  margin-bottom: 10px;
+  margin-left: 150px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Right side */
+.cta-right {
+  flex-shrink: 0;
+}
+.custom-btn-1 {
+  background: #3fb5ca;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  position: relative;
+    right: 300px;
+}
+.custom-btn-1:hover {
+  background: #1f80e0;
+  transform: scale(1.05);
+}
+
+/*  Responsive fix */
+@media (max-width: 768px) {
+  .cta-container {
+    flex-direction: column;  /* stack vertically */
+    text-align: center;
+  }
+  .cta-heading {
+    width: 100%;             /* full width */
+    margin: 0 auto 15px;     /* center with spacing */
+    text-align: center;
+  }
+  .cta-right {
+    margin: 0;               /* reset */
+  }
+  .custom-btn-1 {
+    position: static;        /* remove manual shift */
+    margin: 0 auto;          /* center button */
+    display: inline-block;
+  }
+}
+
+/* ---------- SPONSORS ---------- */
+.sponsor-section {
+  background-color: #fff;
+  text-align: center;
+  /* margin: 50px auto; */
+  width: 90%;
+  height: 250px;
+  position: relative;
+  /* top: -10px; */
+  left: 50px;
+}
+.sponsor-section h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  position: relative;
+  top: 20px;
+}
+.sponsor-section img {
+  width: 200px;
+  margin: auto;
+  margin-top: 40px;
+}
+
+
+.footer_part {
+  position: relative;
+  width: 100%;
+  min-height: 400px;            /* ✅ ensures height on desktop */
+  background: url("../images/image/digitalMarketing.webp") no-repeat center center;
+  background-size: cover;       /* ✅ full width + height cover */
+  color: #ccc;
+}
+
+.footer-bg {
+  display: none;                /* ✅ hide <img>, use CSS background */
+}
+
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(0,0,0,0.7); */
+}
+
+.footer-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-cert img{
+ width: 40%;
+}
+
+.footer-col h5 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+/* ---------- RESPONSIVE MEDIA QUERIES ---------- */
+
+/* Large desktops (1200px+) */
+@media (max-width: 1200px) {
+  /* .about-section { width: 90%; } */
+  .circle-wrapper { width: 300px; height: 220px; }
+  .cta-heading { font-size: 24px; }
+  .service-card { flex: 0 0 45%; max-width: 45%; }
+}
+
+/* 🔹 Tablets Landscape & Small Laptops (up to 992px) */
+@media (max-width: 992px) {
+  .slide-content h5 { font-size: 2rem; }
+  .slide-content p { font-size: 1rem; }
+  .firstpart img { width: 100%; height: 40vh; object-fit: cover; filter: blur(2px); }
+
+  /* .about-section { flex-direction: column; text-align: center; }
+  .about-text { text-align: center; }
+  .about-section img { margin-bottom: 20px; }
+  .custom-btn-1{position: relative; right: 160px;}
+  .about-section .left{ width: 100% !important; padding: 15px; }
+  .about-section .right { width: 100% !important; padding: 15px; } */
+  
+  .service-card { flex: 0 0 48%; max-width: 48%; }
+  .circle-wrapper { width: 280px; height: 200px; }
+
+  .features-split-wrapper { padding: 20px; }
+  .column.left .rounded-box { position:relative; left: 35px; width:100%; }
+  .column.right .rounded-box-1 { position: relative; left: -35px; width: 100%; }
+  .hexagon { width: 64px; height: 64px; }
+  .sponsor-section .sponsor-slide img { max-width: 120px; }
+
+}
+
+/* 🔹 Tablets Portrait & Big Mobiles (up to 768px) */
+@media (max-width: 768px) {
+  .slide-content h5 { font-size: 1.5rem; }
+  .slide-content p { font-size: 0.9rem; }
+  .firstpart img { width: 100%; height: 40vh; object-fit: cover; filter: blur(2px); }
+
+  /* .about-section { flex-direction: column; margin: 40px auto; }
+  .about-section .left { width: 100%; margin: 0; }
+   .about-section .right { width: 100%; margin: 0; }
+  .about-section img { max-width: 90%;  margin: 0 auto;}
+  .about-text h2, .about-text p {text-align: center; } */
+
+  .services-row { flex-direction: column; }
+  .service-card { flex: 0 0 100%; max-width: 100%; }
+  .circle-wrapper { width: 260px; height: auto; }
+  .choose_part img { max-width: 100%; }
+
+  .cta-container { flex-direction: column; text-align: center; gap: 15px; }
+  .cta-heading { font-size: 20px; width: 100%; margin: 0; }
+  .custom-btn-1 { margin-top: 15px; position: static;}
+
+   .features-split { flex-direction: column; align-items: center; }
+  .column.left, .column.right { align-items: center; margin: 0; }
+  .rounded-box, .rounded-box-1 { left: 0; right: 0; width: 90%; }
+  .rounded-box-1 {
+    max-width: 90%;   /* shrink on mobile */
+    font-size: 14px;  /* slightly smaller text */
+    padding: 8px 14px;
+  }
+}
+
+/* Extra small devices / mobile (576px) */
+@media (max-width: 576px) {
+  .slide-content h5 { font-size: 1.3rem; }
+  .slide-content p { font-size: 0.85rem; }
+  .firstpart img { width: 100%; height: 40vh; object-fit: cover; filter: blur(2px); }
+
+  /* .about-text h2 { font-size: 1.5rem; }
+  .about-text p { font-size: 0.95rem; } */
+
+  .sponsor-section img { width: 70px; }
+
+  .footer-row { flex-direction: column; text-align: center; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 10px; }
+  .footer_part { position: relative; width: 100%; min-height: 650px; }
+  
+  .rounded-box, .rounded-box-1 { width: 95%; padding: 8px 15px; }
+  .features-split-wrapper { padding: 15px; }
+  .circle-wrapper { width: 240px; height: auto; }
+
+  .hexagon { width: 56px; height: 56px; }
+}
+
+
+/* Very small devices / small phones (375px) */
+@media (max-width: 375px) {
+  .slide-content h5 { font-size: 1rem; }
+  .slide-content p { font-size: 0.75rem; }
+  .firstpart img { width: 100%; height: 40vh; object-fit: cover; filter: blur(2px); }
+    /* .about-section { flex-direction: column; text-align: center; }
+  .about-text { text-align: center; }
+  .about-section img { margin-bottom: 20px; } */
+
+  .circle-wrapper { width: 220px; height: auto; }
+  .circle-img { width: 100%; }
+
+  .cta-heading { font-size: 18px; }
+  .custom-btn-1 { padding: 10px 20px; font-size: 14px; position: relative; top: -20px; left: 15px; }
+
+  .rounded-box, .rounded-box-1 { width: 100%; padding: 6px 12px; }
+}
+  
+ 
+
+/* ---------- DESKTOP / LAPTOP (>= 992px) ---------- */
+@media (min-width: 992px) {
+  .about-section .left,
+  .about-section .right {
+    flex: 0 0 50%;
+    max-width: 50%;
+    text-align: left;
+  }
+}
+
+/* ---------- TABLET (768px - 991px) ---------- */
+@media (min-width: 768px) and (max-width: 991px) {
+  .about-section .left,
+  .about-section .right {
+    flex: 0 0 50%;
+    max-width: 50%;
+    text-align: left;
+  }
+}
+
+/* ---------- MOBILE (< 768px) ---------- */
+@media (max-width: 767px) {
+  /* Stack columns vertically and center contents */
+  .about-section .row {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* Force bootstrap cols to become full width */
+  .about-section .left[class*="col-"],
+  .about-section .right[class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .about-section .left,
+  .about-section .right {
+    width: 100% !important;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  /* Image full width and centered */
+  .about-section .left img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  /* Center text below the image */
+  .about-section .right {
+    text-align: center !important;
+    padding-top: 8px;
+  }
+
+  .about-text h2 { font-size: 22px; }
+  .about-text p  { font-size: 14px; }
+}
